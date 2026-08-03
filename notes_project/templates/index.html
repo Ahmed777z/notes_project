@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            width:700px;
+            margin:auto;
+            padding:30px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        form{
+            background:#fff;
+            padding:20px;
+            border-radius:8px;
+            margin-bottom:20px;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            padding:10px 20px;
+            cursor:pointer;
+        }
+
+        .note{
+            background:white;
+            padding:15px;
+            border-radius:8px;
+            margin-bottom:15px;
+        }
+
+        a{
+            color:red;
+            text-decoration:none;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>Notes Application</h1>
+
+<form action="/add" method="POST">
+
+    <input
+        type="text"
+        name="title"
+        placeholder="Note Title"
+        required>
+
+    <textarea
+        name="body"
+        rows="5"
+        placeholder="Write your note..."
+        required></textarea>
+
+    <button type="submit">Save Note</button>
+
+</form>
+
+{% for note in notes %}
+
+<div class="note">
+
+    <h3>{{ note[1] }}</h3>
+
+    <p>{{ note[2] }}</p>
+
+    <a href="/delete/{{ note[0] }}">Delete</a>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
